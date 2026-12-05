@@ -1,5 +1,5 @@
 # Project State
-- Status: v0.1 completa em código (102 testes, check verde); nada testado no aparelho; primeiro build EAS dev-unsigned disparado; falta instalar Sideloadly (usuário).
+- Status: v0.1 completa em código (102 testes); .ipa sem assinatura gerado pelo GitHub Actions (rota B); falta o usuário instalar Sideloadly e testar no iPhone.
 - Fase: preparação e validação de ambiente.
 - Plataforma: iPhone prioritário; aparelho de teste iPhone 12 com iOS 27.
 - Escopo atual: v0.1 (captura, Hoje, tarefas, lembretes, hábitos).
