@@ -2,7 +2,7 @@
 - T-0001 Inventário de ambiente — pendente.
 - T-0002 Inventário e leitura de skills ArtCraft locais — FigCraft 0.19.0 encontrado; MCP headless e bridge configurados e testados; falta confirmar dentro do Maestri.
 - T-0003 Imagens originais em assets/design-references/ — concluída (tabela no LEIA-ME.md).
-- T-0004 Build sem assinatura — rota A (EAS withoutCredentials) ainda NÃO validada; build de teste cancelado a pedido do usuário; será feito só com app utilizável.
+- T-0004 Build sem assinatura — rota A (EAS) FALHOU (credenciais); rota B (GitHub Actions) com workflow criado, a executar.
   Atualização 2026-12-05: pesquisa iniciada; rota B (GitHub Actions macOS) parece a mais viável; aguardando decisão do usuário (ver EXECUTION_LOG).
 - T-0005 PoC SQLite criptografado/Keychain — pendente. Verificar se a chave no Keychain sobrevive à reinstalação semanal pelo Sideloadly (DEC-031/033).
 - T-0006 PoC notificações com janela rolante (limite ~64) — pendente. Widgets/App Intents adiados para depois da v0.1.

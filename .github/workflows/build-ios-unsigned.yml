@@ -1,0 +1,42 @@
+name: Build iOS (sem assinatura)
+
+# Gera um .ipa de development build SEM assinatura para o Sideloadly assinar (DEC-031).
+# Disparo manual: só rodar quando houver mudança nativa (DEC-025).
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Gerar projeto nativo
+        run: npx expo prebuild --platform ios --clean
+      - name: Confirmar que não há entitlement de push
+        run: |
+          if grep -R "aps-environment" ios --include=*.entitlements; then
+            echo "aps-environment encontrado: o Apple ID grátis não assina push" && exit 1
+          fi
+      - name: Compilar sem assinatura
+        working-directory: ios
+        run: |
+          xcodebuild -workspace LifeOS.xcworkspace -scheme LifeOS \
+            -configuration Debug -sdk iphoneos -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tail -n 60
+      - name: Empacotar .ipa
+        run: |
+          mkdir -p out/Payload
+          cp -R ios/build/Build/Products/Debug-iphoneos/LifeOS.app out/Payload/
+          (cd out && zip -qr LifeOS-unsigned.ipa Payload)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LifeOS-unsigned-ipa
+          path: out/LifeOS-unsigned.ipa
+          retention-days: 7
