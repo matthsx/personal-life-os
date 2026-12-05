@@ -43,3 +43,11 @@ Fonte: página oficial do Sideloadly (sideloadly.io e sideloadly.io/faq), consul
 Limites com Apple ID grátis (FAQ do Sideloadly): o app funciona por 7 dias e depois precisa ser instalado de novo com o mesmo Apple ID; no máximo 3 apps instalados assim; até 10 App IDs a cada 7 dias. O Sideloadly Daemon pode renovar sozinho quando o iPhone é detectado por cabo ou Wi-Fi.
 Se o Sideloadly não detectar o iPhone: reinstalar iTunes e iCloud web, reiniciar o PC, abrir o iTunes com o iPhone conectado e tocar em "Confiar".
 A FAQ não descreve opção para remover entitlements (relevante para o `aps-environment` do expo-notifications): isso continua a verificar na T-0004.
+
+## xtool (DEC-036) — plano de instalação e PoC (não testado)
+Fonte: https://github.com/xtool-org/xtool (README) e guias da comunidade; conferir em xtool.sh antes de cada passo.
+1. WSL2 já existe nesta máquina (só a distro `docker-desktop`). Instalar Ubuntu: `wsl --install -d Ubuntu` (pode pedir administrador e reinício).
+2. No Ubuntu: `sudo apt-get update && sudo apt-get install usbmuxd` e instalar o xtool pelo método do README.
+3. No Windows: instalar `usbipd-win` (`winget install usbipd`), depois `usbipd list`, `usbipd bind --busid <id>`, `usbipd attach --wsl --busid <id>` com o iPhone conectado.
+4. Login com o Apple ID no xtool; instalar o .ipa baixado do GitHub Actions com `xtool install <arquivo.ipa>` (sintaxe a confirmar).
+5. Pontos abertos: Apple ID grátis aceito? precisa de Xcode.xip só para instalar? Se falhar, voltar ao Sideloadly (plano B, guia acima).

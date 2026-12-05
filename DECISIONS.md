@@ -40,4 +40,6 @@
 
 | DEC-035 | Tema visual da v0.1: claro, roxo e lavanda (referências 1-3), com elementos da referência 4 (navegação flutuante com botão central lima, Quick Capture). Tema escuro verde-oliva não adotado agora | Aprovada em 2026-12-05 |
 
+| DEC-036 | A etapa de assinar e instalar o .ipa no iPhone passa a ser feita com xtool (via WSL) em vez do Sideloadly, por escolha do usuário. A compilação continua no GitHub Actions (xtool não compila React Native). Sideloadly fica como plano B. Pontos NÃO confirmados: xtool aceitar Apple ID grátis, sintaxe de `xtool install` com .ipa pronto, necessidade de Xcode.xip só para instalar. Substitui o trecho de Sideloadly da DEC-025/031 | Aprovada pelo usuário em 2026-12-05 (validar por PoC) |
+
 Alterações exigem proposta, justificativa, impacto, alternativas e aprovação explícita do usuário. Manter histórico.
