@@ -54,3 +54,4 @@
 - DEC-034 (stack) aprovada. Tela Hoje v2 no FigCraft: gradiente no card, chips de hábito e navegação com rótulos. Ainda sem componentes/tokens.
 - Nova referência visual ref4 (tema escuro verde-lima) registrada em assets/design-references/LEIA-ME.md; direção de tema aguardando o usuário.
 - DEC-035 (tema claro roxo/lavanda). FigCraft: Hoje v3 (navegação com botão central lima) e tela Captura rápida v1 no mesmo arquivo design/hoje-v0.1.figcraft. Sem componentes/tokens/ícones ainda.
+- FigCraft: telas Tarefas, Lembretes e Hábitos v1 adicionadas ao design/hoje-v0.1.figcraft (5 telas no total). Pendente: Criar/editar tarefa, criar lembrete, criar hábito, estados vazios, componentes, tokens, ícones.
