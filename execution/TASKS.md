@@ -7,5 +7,5 @@
 - T-0005 PoC SQLite criptografado/Keychain — pendente. Verificar se a chave no Keychain sobrevive à reinstalação semanal pelo Sideloadly (DEC-031/033).
 - T-0006 PoC notificações com janela rolante (limite ~64) — pendente. Widgets/App Intents adiados para depois da v0.1.
 - T-0007 PoC FigCraft + Maestri + Claude Code — MCP pronto (`.mcp.json`, `tools/start-figcraft.ps1`); falta testar a partir do Maestri.
-- T-0008 Proposta de stack/arquitetura — bloqueada até resultados e aprovação.
+- T-0008 Proposta de stack — APROVADA (DEC-034), sujeita ao resultado da T-0004.
 - T-0009 Critérios de aceite da v0.1 — APROVADOS em 2026-12-05 (execution/ACCEPTANCE_CRITERIA_V0_1.md).

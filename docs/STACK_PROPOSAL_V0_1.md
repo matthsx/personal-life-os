@@ -1,4 +1,4 @@
-# Proposta de stack v0.1 (T-0008) — AGUARDANDO APROVAÇÃO
+# Proposta de stack v0.1 (T-0008) — APROVADA (DEC-034)
 
 Base: DEC-001..033. Não testado em build real ainda (T-0004 em espera).
 

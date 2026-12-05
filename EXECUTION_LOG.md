@@ -51,3 +51,4 @@
 ## 2026-12-05 — T-0009 aprovado, T-0008 proposta, design inicial
 - Usuário aprovou critérios v0.1 (execution/ACCEPTANCE_CRITERIA_V0_1.md). Escrita proposta de stack em docs/STACK_PROPOSAL_V0_1.md (aguarda aprovação). Build EAS em espera a pedido do usuário.
 - FigCraft (figcraft-headless): criado rascunho v1 da tela Hoje em `design/hoje-v0.1.figcraft` (390x844; card "próxima coisa", tarefas, hábitos, botão de captura). Incompleto: chips de hábito e navegação inferior sem conteúdo, sem componentes, sem tokens. Skill figcraft lida só parcialmente (cabeçalho).
+- DEC-034 (stack) aprovada. Tela Hoje v2 no FigCraft: gradiente no card, chips de hábito e navegação com rótulos. Ainda sem componentes/tokens.

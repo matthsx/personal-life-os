@@ -36,4 +36,6 @@
 | DEC-032 | v0.1 usa apenas o development build (`expo-dev-client`) carregando o JS pelo Metro do PC na rede local. Sem build de uso com JS embutido por enquanto: o app só funciona com o PC ligado e na mesma rede. Reavaliar quando a v0.1 estiver estável | Aprovada (risco aceito) |
 | DEC-033 | Sem backup/exportação na v0.1. Risco aceito: perda total dos dados se a chave do Keychain se perder (app apagado, troca de Apple ID que assina, falha de reassinatura). Backup entra no escopo da v1.0 | Aprovada (risco aceito) |
 
+| DEC-034 | Stack da v0.1 conforme docs/STACK_PROPOSAL_V0_1.md (Expo SDK 58, TypeScript, expo-router, expo-sqlite SQLCipher, expo-secure-store, repositories próprios, expo-notifications locais, Jest/ESLint/CI). Sujeita à PoC de build (T-0004, em espera) | Aprovada em 2026-12-05 |
+
 Alterações exigem proposta, justificativa, impacto, alternativas e aprovação explícita do usuário. Manter histórico.
