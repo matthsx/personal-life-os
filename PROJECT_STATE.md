@@ -9,6 +9,6 @@
 - Inventário parcial feito (ver EXECUTION_LOG 2026-12-05). Maestri e skills ArtCraft presentes.
 - FigCraft 0.19.0 instalado; MCP headless e bridge (porta 7979) configurados em `.mcp.json` e testados fora do Maestri. Imagens de referência colocadas e catalogadas.
 - Bloqueios: Sideloadly/iTunes/iCloud não instalados (guia em INSTALLATION_WINDOWS.md); rota de build sem assinatura não validada (maior risco técnico); critérios de aceite da v0.1 inexistentes (T-0009).
-- Próxima ação: usuário faz `eas login` e `gh auth login`; depois remover entitlement push e aprovar o primeiro build EAS (rota A).
+- Próxima ação: usuário revisa rascunho da tela Hoje (design/hoje-v0.1.figcraft) e aprova docs/STACK_PROPOSAL_V0_1.md; build EAS em espera.
 - Não inventar percentual de conclusão.
 - Atualizar este arquivo a cada etapa.

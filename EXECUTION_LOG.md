@@ -47,3 +47,7 @@
 - .gitignore: imagens de design-references fora do Git (repo público).
 - Repo público criado: https://github.com/matthsx/personal-life-os (commit inicial; identidade git local = usuário GitHub + e-mail noreply). Logins gh e EAS confirmados (`gh auth status`, `eas whoami`).
 - Plugin `poc/build-pipeline/plugins/with-no-push.js` remove `aps-environment`. Verificação local impossível no Windows (prebuild iOS pulado); confirmar inspecionando o .ipa do primeiro build. Build ainda NÃO executado.
+
+## 2026-12-05 — T-0009 aprovado, T-0008 proposta, design inicial
+- Usuário aprovou critérios v0.1 (execution/ACCEPTANCE_CRITERIA_V0_1.md). Escrita proposta de stack em docs/STACK_PROPOSAL_V0_1.md (aguarda aprovação). Build EAS em espera a pedido do usuário.
+- FigCraft (figcraft-headless): criado rascunho v1 da tela Hoje em `design/hoje-v0.1.figcraft` (390x844; card "próxima coisa", tarefas, hábitos, botão de captura). Incompleto: chips de hábito e navegação inferior sem conteúdo, sem componentes, sem tokens. Skill figcraft lida só parcialmente (cabeçalho).
