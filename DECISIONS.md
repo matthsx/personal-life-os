@@ -42,4 +42,6 @@
 
 | DEC-036 | A etapa de assinar e instalar o .ipa no iPhone passa a ser feita com xtool (via WSL) em vez do Sideloadly, por escolha do usuário. A compilação continua no GitHub Actions (xtool não compila React Native). Sideloadly fica como plano B. Pontos NÃO confirmados: xtool aceitar Apple ID grátis, sintaxe de `xtool install` com .ipa pronto, necessidade de Xcode.xip só para instalar. Substitui o trecho de Sideloadly da DEC-025/031 | Aprovada pelo usuário em 2026-12-05 (validar por PoC) |
 
+| DEC-037 | Migrar o app de React Native/Expo para Swift/SwiftUI nativo, compilado e instalado com xtool (DEC-036). Condição: só abandonar o código React depois que uma PoC com xtool provar, no iPhone 12, (a) instalação com Apple ID grátis, (b) SwiftUI, (c) SQLite criptografado + Keychain, (d) notificação local. Até lá o código React fica preservado na tag `rn-prototype-v0.1`. Impacto: reescrever UI e adaptadores; domínio, schema SQL, critérios de aceite e design são reaproveitados; DEC-006/032 (Metro) deixam de valer se aprovada; ROADMAP e STACK_PROPOSAL precisam de revisão | Proposta pelo usuário em 2026-12-05; aprovada condicionada à PoC |
+
 Alterações exigem proposta, justificativa, impacto, alternativas e aprovação explícita do usuário. Manter histórico.
