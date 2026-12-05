@@ -41,3 +41,14 @@ Package SwiftPM com alvos: `Domain` (puro, sem UIKit/SwiftUI), `Data` (repositó
 - Fase 1: fundação Swift (Package, swift test, CI Linux), portar Domain e Data.
 - Fase 2: telas v0.1 em SwiftUI conforme o design.
 - Fase 3: uso real da v0.1 no iPhone; depois o ROADMAP segue (calendário, notas, etc.).
+
+## Respostas do usuário (2026-12-05)
+- Baixa o Xcode.xip pelo site de desenvolvedores da Apple. Versão indicada pela documentação do xtool: Xcode 27.1 (fonte: Installation-Linux.md do xtool; issues indicam que 27.2 também funcionou). Confirmar na página de download.
+- Mantém Apple ID grátis: reinstalar a cada 7 dias com o PC e o cabo; sem push, App Groups, widgets ou Siri.
+- Código React será descartado depois que a PoC passar (fica só na tag `rn-prototype-v0.1`).
+
+## Ponto de atenção
+Issue aberta no xtool (#456): apps compilados no Linux com o SDK do iOS 27.1 podem rodar em modo de compatibilidade (sem Liquid Glass). Verificar na PoC; não bloqueia a v0.1, que usa o tema próprio.
+
+## Preparação da PoC (T-0010)
+Usuário: `wsl --install -d Ubuntu`; baixar Xcode 27.1 .xip; `winget install usbipd`; iPhone com cabo. Maestro: instalar Swift 6.4 e xtool no Ubuntu, `xtool setup`, criar app SwiftUI "Olá", instalar.
