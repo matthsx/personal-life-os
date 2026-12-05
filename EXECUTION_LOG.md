@@ -64,3 +64,5 @@
 - CI: `.github/workflows/ci.yml` (Node 24, npm ci, npm run check).
 - Resultados reais: `npm run check` → lint OK, prettier OK, tsc OK, jest "No tests found" (nenhum teste ainda); `npx expo-doctor` → 20/20.
 - Não feito: app não foi aberto no iPhone nem no Metro; nenhum build; entitlement push ainda não confirmado no .ipa.
+- CI no GitHub: run 47485107720 → success (36s).
+- Time Maestri: recruits "Alicerce" (role "Dados v0.1": src/domain, src/data, src/platform) e "Prisma" (role "Interface v0.1": app/, src/ui). Tarefas D-1 e I-1 enviadas, mas os dois terminais pararam no aviso "2 new MCP servers found" (aprovação de MCP do .mcp.json) — aguardando o usuário confirmar nos terminais; sem resultado de nenhum dos agentes ainda.
