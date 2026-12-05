@@ -1,6 +1,10 @@
 import Foundation
 import SQLCipher
 
+// O cabeçalho do SQLCipher só declara sqlite3_key com SQLITE_HAS_CODEC no módulo C; ligamos o símbolo direto.
+@_silgen_name("sqlite3_key")
+private func sqlite3_key(_ db: OpaquePointer?, _ key: UnsafeRawPointer?, _ length: Int32) -> Int32
+
 final class EncryptedDatabase {
     private var handle: OpaquePointer?
 
