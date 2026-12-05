@@ -1,7 +1,8 @@
 /// <reference types="node" />
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import { createDataLayer, type DataLayer } from '../index';
+import type { RandomSource } from '../../domain/random';
 import type { RepositoryDependencies } from '../repositoryDependencies';
 import { createSqlDatabase, type SqlDatabase } from '../sqlDatabase';
 
@@ -44,3 +45,8 @@ export async function createTestDataLayer(): Promise<{
   const data = await createDataLayer(db, deps);
   return { db, data, clock };
 }
+
+export const nodeRandomSource: RandomSource = {
+  randomUUID: () => randomUUID(),
+  randomBytes: (byteCount) => new Uint8Array(randomBytes(byteCount)),
+};

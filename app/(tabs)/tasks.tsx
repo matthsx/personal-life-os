@@ -1,7 +1,7 @@
 import { addDays } from 'date-fns';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import {
   Card,
   ChipRow,
@@ -15,7 +15,7 @@ import {
 import { useTasks } from '../../src/ui/data';
 import { taskDetail, toLocalDate } from '../../src/ui/data/dates';
 import { groupTasks } from '../../src/ui/data/selectors';
-import { colors, spacing, typography } from '../../src/ui/theme';
+import { colors, minTouchTarget, spacing, typography } from '../../src/ui/theme';
 
 type TaskFilter = 'today' | 'soon' | 'done';
 
@@ -64,12 +64,24 @@ export default function TasksScreen() {
           ) : (
             visibleTasks.map((task) => (
               <Card key={task.id} tone={task.completedAt ? 'muted' : 'default'} style={styles.card}>
-                <TaskRow
-                  title={task.title}
-                  detail={taskDetail(task, today, tomorrow)}
-                  isDone={task.completedAt !== null}
-                  onToggle={() => toggle(task)}
-                />
+                <View style={styles.cardRow}>
+                  <View style={styles.rowMain}>
+                    <TaskRow
+                      title={task.title}
+                      detail={taskDetail(task, today, tomorrow)}
+                      isDone={task.completedAt !== null}
+                      onToggle={() => toggle(task)}
+                    />
+                  </View>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={`Editar tarefa: ${task.title}`}
+                    onPress={() => router.push({ pathname: '/edit-task', params: { id: task.id } })}
+                    style={styles.edit}
+                  >
+                    <Text style={styles.editLabel}>Editar</Text>
+                  </Pressable>
+                </View>
               </Card>
             ))
           )}
@@ -82,5 +94,9 @@ export default function TasksScreen() {
 const styles = StyleSheet.create({
   filters: { marginTop: spacing.lg, marginBottom: spacing.sm },
   card: { marginTop: spacing.md, paddingVertical: spacing.lg },
+  cardRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  rowMain: { flex: 1 },
+  edit: { minHeight: minTouchTarget, justifyContent: 'center' },
+  editLabel: { ...typography.bodyStrong, fontSize: 14, color: colors.primary },
   hint: { ...typography.body, color: colors.textSecondary, marginTop: spacing.xl },
 });

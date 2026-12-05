@@ -4,7 +4,7 @@ import { convertInboxItemToTask } from './convertInboxItemToTask';
 import { allMigrations } from './migrations/index';
 import { runMigrations } from './migrations';
 import { createReminderRepository, type ReminderRepository } from './reminderRepository';
-import { systemDependencies, type RepositoryDependencies } from './repositoryDependencies';
+import type { RepositoryDependencies } from './repositoryDependencies';
 import type { SqlDatabase } from './sqlDatabase';
 import { createTaskRepository, type TaskRepository } from './taskRepository';
 import type { Task } from '../domain/task';
@@ -20,7 +20,7 @@ export interface DataLayer {
 /** Aplica as migrações pendentes e devolve os repositories. Único ponto de entrada para a UI. */
 export async function createDataLayer(
   db: SqlDatabase,
-  deps: RepositoryDependencies = systemDependencies,
+  deps: RepositoryDependencies,
 ): Promise<DataLayer> {
   await runMigrations(db, allMigrations, deps.now);
   return {

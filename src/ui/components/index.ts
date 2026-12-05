@@ -15,3 +15,4 @@ export { TaskRow } from './TaskRow';
 export { TimeStepper } from './TimeStepper';
 export { InlineMessage } from './InlineMessage';
 export { WeekdayPicker } from './WeekdayPicker';
+export { TaskFormFields, type DueOption, type TaskFormValues } from './TaskFormFields';

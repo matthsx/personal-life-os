@@ -1,5 +1,5 @@
 # Project State
-- Status: fundação, D-1, I-1, D-2 e I-2 prontas em código (92 testes, check verde); D-3 (random seguro) e I-3 (notificações na UI, T2, editar/excluir) em andamento; nada testado no iPhone; build EAS só com app utilizável.
+- Status: v0.1 completa em código (102 testes, check verde); nada testado no aparelho; primeiro build EAS dev-unsigned disparado; falta instalar Sideloadly (usuário).
 - Fase: preparação e validação de ambiente.
 - Plataforma: iPhone prioritário; aparelho de teste iPhone 12 com iOS 27.
 - Escopo atual: v0.1 (captura, Hoje, tarefas, lembretes, hábitos).

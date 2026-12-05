@@ -1,20 +1,17 @@
 import * as SecureStore from 'expo-secure-store';
+import type { RandomSource } from '../domain/random';
+import { expoRandomSource } from './expoRandomSource';
 import { isValidDatabaseKey, type KeyProvider } from './keyProvider';
 
 const KEY_NAME = 'life-os.database-key';
 const KEY_BYTES = 32;
 
-function generateKey(): string {
-  const webCrypto = globalThis.crypto;
-  if (typeof webCrypto?.getRandomValues !== 'function') {
-    throw new Error('Gerador aleatório seguro indisponível: não é possível criar a chave.');
-  }
-  const bytes = webCrypto.getRandomValues(new Uint8Array(KEY_BYTES));
+function toHex(bytes: Uint8Array): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 /** Guarda a chave no Keychain do iOS; cria uma nova na primeira execução. */
-export function createSecureStoreKeyProvider(): KeyProvider {
+export function createSecureStoreKeyProvider(random: RandomSource = expoRandomSource): KeyProvider {
   return {
     async getKey() {
       const stored = await SecureStore.getItemAsync(KEY_NAME);
@@ -24,7 +21,10 @@ export function createSecureStoreKeyProvider(): KeyProvider {
         }
         return stored;
       }
-      const key = generateKey();
+      const key = toHex(random.randomBytes(KEY_BYTES));
+      if (!isValidDatabaseKey(key)) {
+        throw new Error('A fonte aleatória devolveu uma chave inválida.');
+      }
       await SecureStore.setItemAsync(KEY_NAME, key, {
         keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
       });

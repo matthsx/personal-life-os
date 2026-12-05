@@ -35,14 +35,15 @@ function reminder(overrides: Partial<Reminder>): Reminder {
 const now = new Date(2026, 11, 5, 9, 0);
 
 describe('groupTasks', () => {
-  it('separates today, soon and done, keeping finished-today tasks last in today', () => {
+  it('keeps finished tasks out of today and counts those finished today (T2)', () => {
     const doneToday = task({ id: 'a', completedAt: new Date(2026, 11, 5, 8, 12).toISOString() });
     const open = task({ id: 'b', dueDate: '2026-12-05' });
     const undated = task({ id: 'c' });
     const later = task({ id: 'd', dueDate: '2026-12-09' });
     const doneBefore = task({ id: 'e', completedAt: new Date(2026, 11, 1, 8, 0).toISOString() });
     const groups = groupTasks([doneToday, open, undated, later, doneBefore], '2026-12-05');
-    expect(groups.today.map((t) => t.id)).toEqual(['b', 'c', 'a']);
+    expect(groups.today.map((t) => t.id)).toEqual(['b', 'c']);
+    expect(groups.doneTodayCount).toBe(1);
     expect(groups.soon.map((t) => t.id)).toEqual(['d']);
     expect(groups.done.map((t) => t.id)).toEqual(['a', 'e']);
   });

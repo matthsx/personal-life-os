@@ -5,25 +5,27 @@ import type { LocalDate } from '../../domain/validation';
 import { timeLabel, toLocalDate } from './dates';
 
 export type TaskGroups = {
-  /** Open tasks due today or without a due date, plus tasks finished today. */
+  /** Open tasks due today or without a due date. Finished tasks leave this list (T2). */
   today: Task[];
   soon: Task[];
+  /** All finished tasks, shown softened under "Concluídas". */
   done: Task[];
+  /** Tasks finished today, only used for the "2 de 4" progress label. */
+  doneTodayCount: number;
 };
 
 export function groupTasks(tasks: readonly Task[], today: LocalDate): TaskGroups {
-  const groups: TaskGroups = { today: [], soon: [], done: [] };
+  const groups: TaskGroups = { today: [], soon: [], done: [], doneTodayCount: 0 };
   for (const task of tasks) {
     if (task.completedAt) {
       groups.done.push(task);
-      if (toLocalDate(new Date(task.completedAt)) === today) groups.today.push(task);
+      if (toLocalDate(new Date(task.completedAt)) === today) groups.doneTodayCount += 1;
     } else if (task.dueDate !== null && task.dueDate > today) {
       groups.soon.push(task);
     } else {
       groups.today.push(task);
     }
   }
-  groups.today.sort((a, b) => Number(a.completedAt !== null) - Number(b.completedAt !== null));
   return groups;
 }
 

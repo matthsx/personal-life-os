@@ -50,3 +50,14 @@ export function taskDetail(task: Task, today: LocalDate, tomorrow: LocalDate): s
   else if (task.dueDate) parts.push(`até ${format(parseISO(task.dueDate), 'dd/MM')}`);
   return parts.join(' · ');
 }
+
+/** Maps the due chip to a stored date; "keep" returns the date the task already had. */
+export function dueDateFor(
+  option: 'today' | 'tomorrow' | 'none' | 'keep',
+  currentDueDate: LocalDate | null,
+  now: Date,
+): LocalDate | null {
+  if (option === 'today') return toLocalDate(now);
+  if (option === 'tomorrow') return toLocalDate(addDays(now, 1));
+  return option === 'keep' ? currentDueDate : null;
+}

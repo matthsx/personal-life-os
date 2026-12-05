@@ -32,7 +32,7 @@ export default function TodayScreen() {
   const habitsApi = useHabits();
 
   const groups = tasksApi.tasks ? groupTasks(tasksApi.tasks, today) : undefined;
-  const openToday = groups?.today.filter((task) => !task.completedAt) ?? [];
+  const openToday = groups?.today ?? [];
   const next =
     remindersApi.reminders && groups
       ? pickNextThing(remindersApi.reminders, openToday, now)
@@ -42,8 +42,14 @@ export default function TodayScreen() {
     habitsApi.overview?.logs.filter((log) => log.date === today).map((log) => log.habitId),
   );
   const isLoaded = groups !== undefined && habitsApi.overview !== undefined;
-  const isEmpty = isLoaded && groups.today.length === 0 && habits.length === 0 && !next;
-  const doneCount = groups?.today.filter((task) => task.completedAt).length ?? 0;
+  const isEmpty =
+    isLoaded &&
+    groups.today.length === 0 &&
+    groups.doneTodayCount === 0 &&
+    habits.length === 0 &&
+    !next;
+  const doneCount = groups?.doneTodayCount ?? 0;
+  const totalToday = (groups?.today.length ?? 0) + doneCount;
   const message = tasksApi.message ?? remindersApi.message ?? habitsApi.message;
 
   function completeNext() {
@@ -86,18 +92,22 @@ export default function TodayScreen() {
           </View>
         </GradientView>
       ) : null}
-      {groups && groups.today.length > 0 ? (
+      {groups && totalToday > 0 ? (
         <>
-          <SectionLabel>{`Tarefas de hoje · ${doneCount} de ${groups.today.length}`}</SectionLabel>
+          <SectionLabel>{`Tarefas de hoje · ${doneCount} de ${totalToday}`}</SectionLabel>
           <Card>
-            {groups.today.map((task) => (
-              <TaskRow
-                key={task.id}
-                title={task.title}
-                isDone={task.completedAt !== null}
-                onToggle={() => tasksApi.toggle(task)}
-              />
-            ))}
+            {groups.today.length === 0 ? (
+              <Text style={styles.allDone}>Tudo feito por hoje. Bom trabalho!</Text>
+            ) : (
+              groups.today.map((task) => (
+                <TaskRow
+                  key={task.id}
+                  title={task.title}
+                  isDone={false}
+                  onToggle={() => tasksApi.toggle(task)}
+                />
+              ))
+            )}
           </Card>
         </>
       ) : null}
@@ -144,5 +154,6 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   heroActions: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.lg },
+  allDone: { ...typography.body, color: colors.textSecondary },
   habitRow: { flexDirection: 'row', gap: spacing.sm },
 });
