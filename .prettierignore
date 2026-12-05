@@ -5,3 +5,4 @@ design
 package-lock.json
 assets
 *.md
+.maestri
