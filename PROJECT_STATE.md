@@ -1,5 +1,5 @@
 # Project State
-- Status: fundação do código criada (Expo, lint, testes, CI); nenhuma funcionalidade implementada; design de 10 telas no FigCraft.
+- Status: fundação + D-1 (dados) + I-1 (interface com dados de exemplo) concluídas em código (50 testes Jest passando); nada testado no iPhone; D-2 (agendador) e I-2 (UI ligada ao banco) em andamento.
 - Fase: preparação e validação de ambiente.
 - Plataforma: iPhone prioritário; aparelho de teste iPhone 12 com iOS 27.
 - Escopo atual: v0.1 (captura, Hoje, tarefas, lembretes, hábitos).

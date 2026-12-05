@@ -66,3 +66,6 @@
 - Não feito: app não foi aberto no iPhone nem no Metro; nenhum build; entitlement push ainda não confirmado no .ipa.
 - CI no GitHub: run 47485107720 → success (36s).
 - Time Maestri: recruits "Alicerce" (role "Dados v0.1": src/domain, src/data, src/platform) e "Prisma" (role "Interface v0.1": app/, src/ui). Tarefas D-1 e I-1 enviadas, mas os dois terminais pararam no aviso "2 new MCP servers found" (aprovação de MCP do .mcp.json) — aguardando o usuário confirmar nos terminais; sem resultado de nenhum dos agentes ainda.
+- D-1 e I-1 concluídas pelos agentes e revisadas pelo Maestro: `npm run check` → lint, prettier, tsc OK; jest 7 suites / 50 testes passando (47 dados + 3 UI). .maestri/ adicionado ao .gitignore e .prettierignore. app.json: expo-sqlite com useSQLCipher:true. Instalados react-native-web e @expo/metro-runtime só para preview web da interface (portal "Interface ao vivo", `npx expo start --web`); expo-doctor 20/20.
+- Pendências dos agentes: confirmar `crypto.randomUUID`/`getRandomValues` no Hermes do RN 0.88 (pode exigir expo-crypto + build); SQLCipher e Keychain só validáveis no aparelho; gradiente do card Hoje feito com faixas de View (sem expo-linear-gradient).
+- Despachadas D-2 (agendador) e I-2 (UI ligada ao banco): execution/tasks/D-2.md e I-2.md.
