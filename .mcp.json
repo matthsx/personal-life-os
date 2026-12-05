@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "figcraft-app": {
+      "command": "C:\\Program Files\\ArtCraft\\FigCraft\\figcraft-cli.exe",
+      "args": ["mcp", "--attach", "7979", "--timeout", "120"]
+    },
+    "figcraft-headless": {
+      "command": "C:\\Program Files\\ArtCraft\\FigCraft\\figcraft-cli.exe",
+      "args": [
+        "mcp", "--headless",
+        "--automation-read-root", "C:\\Users\\Matheus\\Desktop\\PROJETOS\\PERSONAL-LIFE-OS\\assets\\design-references",
+        "--automation-read-root", "C:\\Users\\Matheus\\Desktop\\PROJETOS\\PERSONAL-LIFE-OS\\design",
+        "--automation-write-root", "C:\\Users\\Matheus\\Desktop\\PROJETOS\\PERSONAL-LIFE-OS\\design"
+      ]
+    }
+  }
+}

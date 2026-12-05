@@ -1,0 +1,47 @@
+# Execution Log
+
+## 2026-12-05 — Pacote inicial
+- Consolidada especificação do Personal Life OS.
+- Definido calendário próprio; integrações Google adiadas.
+- Definidos iPhone, offline-first, segurança, padrões de código e testes.
+- Nenhuma implementação realizada.
+- Nenhum teste técnico executado.
+- Próximo passo: inventário local e provas de conceito.
+
+## 2026-12-05 — Revisão com o usuário (Claude)
+- Revisada toda a documentação; registradas DEC-025 a DEC-030.
+- Criados CLAUDE.md, START_MAESTRI.md, .gitignore e assets/design-references/.
+- Escopo reduzido para v0.1; ciclo de teste com Sideloadly definido.
+- Nenhuma implementação nem teste técnico executado.
+
+## 2026-12-05 — Análise de viabilidade (Claude Code Desktop)
+- Lida toda a documentação. Verificada a máquina com comandos reais:
+  - `git --version` → 2.56.1.windows.1; `node --version` → v26.13.1; `npm --version` → 11.20.0; `code --version` → 1.149.0; `claude --version` → 2.1.335.
+  - Não encontrados no PATH: pnpm, yarn, eas.
+  - Maestri instalado em `%LOCALAPPDATA%\Programs\Maestri`.
+  - ArtCraft: Launcher em `%LOCALAPPDATA%\Programs\ArtCraft\Launcher`; `C:\Program Files\ArtCraft` contém PhotoCraft e VectorCraft. FigCraft app não encontrado.
+  - Skills ArtCraft (incl. figcraft) em `C:\Users\Matheus\.claude\skills\`.
+  - Sideloadly, iTunes e iCloud não encontrados.
+  - `assets/design-references/` só tem LEIA-ME.md (imagens pendentes).
+- Pesquisa: documentação do Expo indica que build para aparelho no EAS exige conta paga do Apple Developer; Apple ID grátis só tem assinatura de desenvolvimento.
+- Decisões do usuário registradas: DEC-031 (Apple ID grátis), DEC-032 (só development build na v0.1), DEC-033 (sem backup na v0.1), todas com risco aceito.
+- Corrigidas inconsistências: PoCs de widgets/Siri retiradas da fase 0 (HANDOFF, DEVELOPMENT_PLAN, ROADMAP); criada T-0009 (critérios de aceite da v0.1); `npx eas-cli` trocado por `npx --no-install`.
+- START_MAESTRI.md reescrito com as novas decisões. Nenhum código, build ou instalação feita.
+
+## 2026-12-05 — FigCraft bridge, imagens e guia do Sideloadly (Claude Code Desktop)
+- FigCraft encontrado em `C:\Program Files\ArtCraft\FigCraft`: `figcraft-cli --version` → 0.19.0; `figcraft --version` → 0.19.0 (929ccc1e).
+- Criados `.mcp.json` (servidores `figcraft-app` com `mcp --attach 7979 --timeout 120` e `figcraft-headless` com `mcp --headless` e pastas restritas), `tools/start-figcraft.ps1` e pasta `design/`.
+- Teste headless: handshake MCP OK, 24 ferramentas listadas.
+- Teste bridge: `tools/start-figcraft.ps1` abriu o app; porta 127.0.0.1:7979 em escuta; `mcp --attach 7979` respondeu `inspect_ui` e `inspect_document` (documento "Untitled"). Não testado de dentro do Maestri.
+- Imagens de referência (3 capturas de outro app, gestão jurídica) analisadas; tabela preenchida em `assets/design-references/LEIA-ME.md`. Contêm nomes de clientes: não publicar.
+- Guia de instalação de Sideloadly, iTunes e iCloud (links da página oficial do Sideloadly) adicionado a INSTALLATION_WINDOWS.md. Nada instalado.
+
+## 2026-12-05 — Retomada pelo Claude Code via Maestri (T-0001 parcial, T-0004 pesquisa)
+- Comandos: `code --version` → 1.149.0; `claude --version` → 2.1.337; `git --version` → 2.56.1; `node --version` → v26.13.1; `npx --no-install eas-cli --version` → falhou (eas-cli não instalado, como esperado).
+- Pesquisa (web, não validada por build): Expo SDK 58 lançado em 2026-10-15 (RN 0.88, feito para iOS 27). Tabela oficial de referência: Node mínimo 22.13.x; fontes de terceiros dizem que Node 26 também é aceito — NÃO confirmado na doc oficial.
+- Rota B (GitHub Actions macOS, `expo prebuild` + `xcodebuild` com CODE_SIGNING_ALLOWED=NO → .ipa) tem vários exemplos públicos. Rota A (EAS gerando .ipa sem assinatura): nenhuma fonte encontrada; não verificada.
+- GitHub Actions: repositório público = minutos grátis ilimitados em runners padrão; privado = cota mensal grátis, macOS conta 10x (~200 min no plano Free); valores de 2026 conflitantes, não confirmados.
+- Nada instalado, nenhum projeto criado, nenhum build rodado.
+- Decisões do usuário (chat): repo GitHub público `personal-life-os`; tentar rota A (EAS) primeiro; instalar gh (feito via winget: 2.106.1).
+- Criado `poc/build-pipeline/` (Expo SDK 58.1.1, RN 0.88.1, expo-dev-client, expo-sqlite com SQLCipher, expo-notifications, expo-secure-store). `npx expo-doctor` → 20/20 checks passed (Node v26.13.1). `eas.json` com perfil `dev-unsigned` (developmentClient, withoutCredentials). Build NÃO executado. Remoção do entitlement aps-environment ainda NÃO feita/testada.
+- .gitignore: imagens de design-references fora do Git (repo público).

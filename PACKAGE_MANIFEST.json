@@ -1,0 +1,10 @@
+{
+  "package": "Personal Life OS context package",
+  "generated": "2026-12-05",
+  "status": "specification consolidated; implementation not started",
+  "notes": [
+    "Original design images are not included; copy them into assets/design-references.",
+    "Technology stack requires PoC and user approval.",
+    "Google integrations are excluded from MVP."
+  ]
+}

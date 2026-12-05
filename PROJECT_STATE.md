@@ -1,0 +1,14 @@
+# Project State
+- Status: especificação consolidada; implementação não iniciada.
+- Fase: preparação e validação de ambiente.
+- Plataforma: iPhone prioritário; aparelho de teste iPhone 12 com iOS 27.
+- Escopo atual: v0.1 (captura, Hoje, tarefas, lembretes, hábitos).
+- Ciclo de teste: build sem assinatura na nuvem → Sideloadly com Apple ID grátis → iPhone (DEC-025, DEC-031); só development build via Metro (DEC-032); sem backup na v0.1 (DEC-033).
+- Ambiente: Windows; VS Code disponível; Xcode não disponível localmente.
+- Ferramentas planejadas: Maestri, Claude Code, VS Code, Git, FigCraft e skills ArtCraft locais.
+- Inventário parcial feito (ver EXECUTION_LOG 2026-12-05). Maestri e skills ArtCraft presentes.
+- FigCraft 0.19.0 instalado; MCP headless e bridge (porta 7979) configurados em `.mcp.json` e testados fora do Maestri. Imagens de referência colocadas e catalogadas.
+- Bloqueios: Sideloadly/iTunes/iCloud não instalados (guia em INSTALLATION_WINDOWS.md); rota de build sem assinatura não validada (maior risco técnico); critérios de aceite da v0.1 inexistentes (T-0009).
+- Próxima ação: usuário faz `eas login` e `gh auth login`; depois remover entitlement push e aprovar o primeiro build EAS (rota A).
+- Não inventar percentual de conclusão.
+- Atualizar este arquivo a cada etapa.
