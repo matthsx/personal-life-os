@@ -62,3 +62,6 @@ design/*.png
 
 # Estado local do Maestri (roles, settings locais)
 .maestri/
+
+# Xcode baixado da Apple (grande, nunca versionar)
+*.xip

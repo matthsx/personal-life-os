@@ -9,6 +9,6 @@
 - Inventário parcial feito (ver EXECUTION_LOG 2026-12-05). Maestri e skills ArtCraft presentes.
 - FigCraft 0.19.0 instalado; MCP headless e bridge (porta 7979) configurados em `.mcp.json` e testados fora do Maestri. Imagens de referência colocadas e catalogadas.
 - Bloqueios: Sideloadly/iTunes/iCloud não instalados (guia em INSTALLATION_WINDOWS.md); rota de build sem assinatura não validada (maior risco técnico); critérios de aceite da v0.1 inexistentes (T-0009).
-- Próxima ação: usuário instala Ubuntu no WSL (`wsl --install -d Ubuntu`) e baixa o Xcode.xip; Maestro conduz a PoC xtool.
+- Próxima ação: usuário instala Ubuntu no WSL e usbipd (Xcode 27.1.xip já baixado em C:SERSMATHEUSXTOOL-SETUP); MAESTRO CONDUZ A POC XTOOL.
 - Não inventar percentual de conclusão.
 - Atualizar este arquivo a cada etapa.

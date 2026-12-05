@@ -82,3 +82,5 @@
 - DEC-037 (migração para Swift, condicionada à PoC xtool). Tag rn-prototype-v0.1 criada e enviada ao GitHub preservando o protótipo React Native. Nada removido.
 - Reformulação: criado docs/ARCHITECTURE_SWIFT.md (Swift/SwiftUI + xtool, camadas, reaproveitamento, riscos, fases); TASKS T-0010..T-0013; ROADMAP e TECHNICAL_ARCHITECTURE anotados.
 - Respostas do usuário: baixa Xcode.xip; mantém Apple ID grátis; descarta React após a PoC. Ubuntu ainda NÃO instalado no WSL (só docker-desktop). Pesquisa: docs do xtool indicam Xcode 27.1; issue #456 (modo de compatibilidade no iOS 27); Apple ID grátis aparece como suportado em relatos da comunidade (não verificado).
+- Preferência do usuário: links úteis devem ser abertos no portal 'Navegador' do Maestri (memória salva).
+- Xcode 27.1.xip baixado pelo portal Navegador (usuário já logado): 2.027.369.056 bytes (≈1,89 GiB, igual ao tamanho informado pela Apple). Movido para C:\Users\Matheus\xtool-setup\Xcode_27.1.xip (fora do repositório). *.xip adicionado ao .gitignore. Pendentes do usuário: Ubuntu no WSL e usbipd.
