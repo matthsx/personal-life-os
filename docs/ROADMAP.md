@@ -9,3 +9,5 @@
 5. Expansão: IA protegida, widgets/voz conforme PoCs, melhorias e futuras integrações Google, servidor opcional, outras plataformas e Apple Watch.
 
 Ordem exata será refinada após fase 0.
+
+Atualização 2026-12-05 (DEC-037): a fase 0 agora inclui as PoCs com xtool (T-0010 a T-0012) antes de qualquer reescrita. Ver docs/ARCHITECTURE_SWIFT.md.

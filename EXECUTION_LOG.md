@@ -80,3 +80,4 @@
 - Ideia do usuário: xtool como alternativa. Avaliação (web): só Swift/SwiftPM e exige Xcode.xip; não substitui a compilação RN/Pods. Mantida a rota GitHub Actions + Sideloadly; xtool fica como alternativa para a etapa de instalação (não testado).
 - DEC-036: xtool substitui Sideloadly na etapa de instalar (decisão do usuário). WSL2 presente só com docker-desktop; usbipd não encontrado. Plano de PoC em INSTALLATION_WINDOWS.md. Nada instalado.
 - DEC-037 (migração para Swift, condicionada à PoC xtool). Tag rn-prototype-v0.1 criada e enviada ao GitHub preservando o protótipo React Native. Nada removido.
+- Reformulação: criado docs/ARCHITECTURE_SWIFT.md (Swift/SwiftUI + xtool, camadas, reaproveitamento, riscos, fases); TASKS T-0010..T-0013; ROADMAP e TECHNICAL_ARCHITECTURE anotados.

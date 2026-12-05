@@ -1,5 +1,5 @@
 # Project State
-- Status: v0.1 completa em código (102 testes); .ipa sem assinatura gerado pelo GitHub Actions (rota B); falta o usuário instalar Sideloadly e testar no iPhone.
+- Status: v0.1 completa em protótipo React Native (102 testes, tag rn-prototype-v0.1); direção reformulada para Swift/SwiftUI + xtool (DEC-036/037), condicionada às PoCs T-0010..T-0012; nada testado no iPhone.
 - Fase: preparação e validação de ambiente.
 - Plataforma: iPhone prioritário; aparelho de teste iPhone 12 com iOS 27.
 - Escopo atual: v0.1 (captura, Hoje, tarefas, lembretes, hábitos).
@@ -9,6 +9,6 @@
 - Inventário parcial feito (ver EXECUTION_LOG 2026-12-05). Maestri e skills ArtCraft presentes.
 - FigCraft 0.19.0 instalado; MCP headless e bridge (porta 7979) configurados em `.mcp.json` e testados fora do Maestri. Imagens de referência colocadas e catalogadas.
 - Bloqueios: Sideloadly/iTunes/iCloud não instalados (guia em INSTALLATION_WINDOWS.md); rota de build sem assinatura não validada (maior risco técnico); critérios de aceite da v0.1 inexistentes (T-0009).
-- Próxima ação: usuário revisa rascunho da tela Hoje (design/hoje-v0.1.figcraft) e aprova docs/STACK_PROPOSAL_V0_1.md; build EAS em espera.
+- Próxima ação: usuário instala Ubuntu no WSL (`wsl --install -d Ubuntu`) e baixa o Xcode.xip; Maestro conduz a PoC xtool.
 - Não inventar percentual de conclusão.
 - Atualizar este arquivo a cada etapa.
