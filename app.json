@@ -23,6 +23,7 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "./plugins/with-no-push.js",
       [
         "expo-sqlite",
         {
@@ -32,7 +33,6 @@
       "expo-secure-store",
       "expo-notifications",
       "expo-dev-client",
-      "./plugins/with-no-push.js",
       "expo-router"
     ],
     "scheme": "lifeos",
