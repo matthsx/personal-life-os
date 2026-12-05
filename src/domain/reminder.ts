@@ -1,4 +1,5 @@
 import { DomainValidationError } from './errors';
+import { nextOccurrenceAfter } from './recurrence';
 import {
   requireIsoDateTime,
   requireText,
@@ -85,10 +86,27 @@ export function snoozeReminder(reminder: Reminder, until: IsoDateTime, now: IsoD
   return { ...reminder, status: 'snoozed', snoozedUntil, updatedAt: now };
 }
 
-export function completeReminder(reminder: Reminder, now: IsoDateTime): Reminder {
-  return { ...reminder, status: 'completed', snoozedUntil: null, resolvedAt: now, updatedAt: now };
+/**
+ * Concluir ou dispensar resolve a ocorrência atual. Lembrete de uma vez termina;
+ * numa série, o lembrete segue ativo e avança para a próxima ocorrência.
+ */
+function resolveReminder(
+  reminder: Reminder,
+  endedStatus: 'completed' | 'dismissed',
+  now: IsoDateTime,
+  timeZone: string,
+): Reminder {
+  const resolved = { ...reminder, snoozedUntil: null, resolvedAt: now, updatedAt: now };
+  const afterCurrent = reminder.remindAt > now ? reminder.remindAt : now;
+  const next = nextOccurrenceAfter(reminder.recurrence, reminder.remindAt, afterCurrent, timeZone);
+  if (next === null) return { ...resolved, status: endedStatus };
+  return { ...resolved, status: 'active', remindAt: next };
 }
 
-export function dismissReminder(reminder: Reminder, now: IsoDateTime): Reminder {
-  return { ...reminder, status: 'dismissed', snoozedUntil: null, resolvedAt: now, updatedAt: now };
+export function completeReminder(reminder: Reminder, now: IsoDateTime, timeZone: string): Reminder {
+  return resolveReminder(reminder, 'completed', now, timeZone);
+}
+
+export function dismissReminder(reminder: Reminder, now: IsoDateTime, timeZone: string): Reminder {
+  return resolveReminder(reminder, 'dismissed', now, timeZone);
 }

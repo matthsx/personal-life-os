@@ -1,3 +1,4 @@
+import { addDays } from 'date-fns';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
@@ -5,12 +6,15 @@ import {
   Card,
   ChipRow,
   EmptyState,
+  InlineMessage,
   PillButton,
   Screen,
   ScreenHeader,
   TaskRow,
 } from '../../src/ui/components';
-import { sampleTasks } from '../../src/ui/sampleData';
+import { useTasks } from '../../src/ui/data';
+import { taskDetail, toLocalDate } from '../../src/ui/data/dates';
+import { groupTasks } from '../../src/ui/data/selectors';
 import { colors, spacing, typography } from '../../src/ui/theme';
 
 type TaskFilter = 'today' | 'soon' | 'done';
@@ -24,21 +28,11 @@ const FILTERS = [
 export default function TasksScreen() {
   const router = useRouter();
   const [filter, setFilter] = useState<TaskFilter>('today');
-  const [doneIds, setDoneIds] = useState<string[]>(
-    sampleTasks.filter((task) => task.isDone).map((task) => task.id),
-  );
-
-  const visibleTasks = sampleTasks.filter((task) => {
-    const isDone = doneIds.includes(task.id);
-    if (filter === 'done') return isDone;
-    return filter === 'today' ? !isDone : false;
-  });
-
-  function toggleTask(id: string) {
-    setDoneIds((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
-    );
-  }
+  const { tasks, message, toggle } = useTasks();
+  const now = new Date();
+  const today = toLocalDate(now);
+  const tomorrow = toLocalDate(addDays(now, 1));
+  const visibleTasks = tasks ? groupTasks(tasks, today)[filter] : [];
 
   return (
     <Screen hasTabBar>
@@ -52,13 +46,15 @@ export default function TasksScreen() {
           />
         }
       />
-      {sampleTasks.length === 0 ? (
+      <InlineMessage message={message} />
+      {tasks?.length === 0 ? (
         <EmptyState
           icon="📋"
           title="Nenhuma tarefa ainda"
           message="Comece pequeno: uma tarefa já é um bom começo."
         />
-      ) : (
+      ) : null}
+      {tasks && tasks.length > 0 ? (
         <>
           <View style={styles.filters}>
             <ChipRow options={FILTERS} selected={filter} onSelect={setFilter} />
@@ -66,22 +62,19 @@ export default function TasksScreen() {
           {visibleTasks.length === 0 ? (
             <Text style={styles.hint}>Nada por aqui por enquanto.</Text>
           ) : (
-            visibleTasks.map((task) => {
-              const isDone = doneIds.includes(task.id);
-              return (
-                <Card key={task.id} tone={isDone ? 'muted' : 'default'} style={styles.card}>
-                  <TaskRow
-                    title={task.title}
-                    detail={task.detail}
-                    isDone={isDone}
-                    onToggle={() => toggleTask(task.id)}
-                  />
-                </Card>
-              );
-            })
+            visibleTasks.map((task) => (
+              <Card key={task.id} tone={task.completedAt ? 'muted' : 'default'} style={styles.card}>
+                <TaskRow
+                  title={task.title}
+                  detail={taskDetail(task, today, tomorrow)}
+                  isDone={task.completedAt !== null}
+                  onToggle={() => toggle(task)}
+                />
+              </Card>
+            ))
           )}
         </>
-      )}
+      ) : null}
     </Screen>
   );
 }

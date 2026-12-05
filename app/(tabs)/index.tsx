@@ -1,19 +1,21 @@
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import {
   Card,
   Chip,
   EmptyState,
   GradientView,
+  InlineMessage,
   PillButton,
   Screen,
   ScreenHeader,
   SectionLabel,
   TaskRow,
 } from '../../src/ui/components';
-import { sampleHabits, sampleNextThing, sampleTasks } from '../../src/ui/sampleData';
+import { snoozeUntilIso, toLocalDate } from '../../src/ui/data/dates';
+import { useHabits, useReminders, useTasks } from '../../src/ui/data';
+import { groupTasks, pickNextThing } from '../../src/ui/data/selectors';
 import { colors, radii, shadows, spacing, typography } from '../../src/ui/theme';
 
 function greetingFor(hour: number): string {
@@ -24,86 +26,103 @@ function greetingFor(hour: number): string {
 
 export default function TodayScreen() {
   const now = new Date();
-  const [doneIds, setDoneIds] = useState<string[]>(
-    sampleTasks.filter((task) => task.isDone).map((task) => task.id),
+  const today = toLocalDate(now);
+  const tasksApi = useTasks();
+  const remindersApi = useReminders();
+  const habitsApi = useHabits();
+
+  const groups = tasksApi.tasks ? groupTasks(tasksApi.tasks, today) : undefined;
+  const openToday = groups?.today.filter((task) => !task.completedAt) ?? [];
+  const next =
+    remindersApi.reminders && groups
+      ? pickNextThing(remindersApi.reminders, openToday, now)
+      : undefined;
+  const habits = habitsApi.overview?.habits ?? [];
+  const loggedTodayIds = new Set(
+    habitsApi.overview?.logs.filter((log) => log.date === today).map((log) => log.habitId),
   );
-  const [isNextHandled, setIsNextHandled] = useState(false);
-  const [loggedHabitIds, setLoggedHabitIds] = useState<string[]>([sampleHabits[0]?.id ?? '']);
+  const isLoaded = groups !== undefined && habitsApi.overview !== undefined;
+  const isEmpty = isLoaded && groups.today.length === 0 && habits.length === 0 && !next;
+  const doneCount = groups?.today.filter((task) => task.completedAt).length ?? 0;
+  const message = tasksApi.message ?? remindersApi.message ?? habitsApi.message;
 
-  const isEmpty = sampleTasks.length === 0 && sampleHabits.length === 0;
-  const eyebrow = format(now, "EEEE, d 'de' MMMM", { locale: ptBR });
-
-  function toggleTask(id: string) {
-    setDoneIds((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
-    );
-  }
-
-  function toggleHabit(id: string) {
-    setLoggedHabitIds((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
-    );
+  function completeNext() {
+    if (!next) return;
+    if (next.kind === 'reminder') remindersApi.complete(next.id);
+    else {
+      const task = openToday.find((item) => item.id === next.id);
+      if (task) tasksApi.toggle(task);
+    }
   }
 
   return (
     <Screen hasTabBar>
-      <ScreenHeader eyebrow={eyebrow} title={greetingFor(now.getHours())} />
+      <ScreenHeader
+        eyebrow={format(now, "EEEE, d 'de' MMMM", { locale: ptBR })}
+        title={greetingFor(now.getHours())}
+      />
+      <InlineMessage message={message} />
       {isEmpty ? (
         <EmptyState
           icon="✨"
           title="Dia livre por aqui"
           message="Nada marcado para hoje. Quando algo vier à cabeça, guarde no botão verde."
         />
-      ) : (
+      ) : null}
+      {next ? (
+        <GradientView from={colors.primary} to={colors.gradientEnd} style={styles.hero}>
+          <Text style={styles.heroLabel}>Próxima coisa</Text>
+          <Text style={styles.heroTitle}>{next.title}</Text>
+          <Text style={styles.heroDetail}>{next.detail}</Text>
+          <View style={styles.heroActions}>
+            <PillButton label="Concluir" onPress={completeNext} />
+            {next.kind === 'reminder' ? (
+              <PillButton
+                label="Adiar"
+                variant="secondary"
+                onPress={() => remindersApi.snooze(next.id, snoozeUntilIso(new Date()))}
+              />
+            ) : null}
+          </View>
+        </GradientView>
+      ) : null}
+      {groups && groups.today.length > 0 ? (
         <>
-          <GradientView from={colors.primary} to={colors.gradientEnd} style={styles.hero}>
-            {isNextHandled ? (
-              <Text style={styles.heroTitle}>Tudo certo por agora.</Text>
-            ) : (
-              <>
-                <Text style={styles.heroLabel}>Próxima coisa</Text>
-                <Text style={styles.heroTitle}>{sampleNextThing.title}</Text>
-                <Text style={styles.heroDetail}>{sampleNextThing.detail}</Text>
-                <View style={styles.heroActions}>
-                  <PillButton label="Concluir" onPress={() => setIsNextHandled(true)} />
-                  <PillButton
-                    label="Adiar"
-                    variant="secondary"
-                    onPress={() => setIsNextHandled(true)}
-                  />
-                </View>
-              </>
-            )}
-          </GradientView>
-
-          <SectionLabel>{`Tarefas de hoje · ${doneIds.length} de ${sampleTasks.length}`}</SectionLabel>
+          <SectionLabel>{`Tarefas de hoje · ${doneCount} de ${groups.today.length}`}</SectionLabel>
           <Card>
-            {sampleTasks.map((task) => (
+            {groups.today.map((task) => (
               <TaskRow
                 key={task.id}
                 title={task.title}
-                isDone={doneIds.includes(task.id)}
-                onToggle={() => toggleTask(task.id)}
+                isDone={task.completedAt !== null}
+                onToggle={() => tasksApi.toggle(task)}
               />
             ))}
           </Card>
-
+        </>
+      ) : null}
+      {habits.length > 0 ? (
+        <>
           <SectionLabel>Hábitos do dia</SectionLabel>
           <Card>
-            <View style={styles.habitRow}>
-              {sampleHabits.map((habit) => (
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.habitRow}
+            >
+              {habits.map((habit) => (
                 <Chip
                   key={habit.id}
-                  label={`${habit.icon} ${habit.name}`}
-                  accessibilityLabel={`Registrar hábito ${habit.name}`}
-                  isActive={loggedHabitIds.includes(habit.id)}
-                  onPress={() => toggleHabit(habit.id)}
+                  label={habit.title}
+                  accessibilityLabel={`Registrar hábito ${habit.title}`}
+                  isActive={loggedTodayIds.has(habit.id)}
+                  onPress={() => habitsApi.toggleToday(habit.id, loggedTodayIds.has(habit.id))}
                 />
               ))}
-            </View>
+            </ScrollView>
           </Card>
         </>
-      )}
+      ) : null}
     </Screen>
   );
 }
@@ -125,5 +144,5 @@ const styles = StyleSheet.create({
     marginTop: spacing.xs,
   },
   heroActions: { flexDirection: 'row', gap: spacing.md, marginTop: spacing.lg },
-  habitRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  habitRow: { flexDirection: 'row', gap: spacing.sm },
 });

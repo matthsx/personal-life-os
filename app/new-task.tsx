@@ -1,11 +1,17 @@
+import { addDays } from 'date-fns';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { FormScreen, ChipRow, SectionLabel, TextField } from '../src/ui/components';
+import { ChipRow, FormScreen, InlineMessage, SectionLabel, TextField } from '../src/ui/components';
+import { useTasks } from '../src/ui/data/hooks';
+import { toLocalDate } from '../src/ui/data/dates';
+import type { TaskPriority } from '../src/domain/task';
+
+type DueOption = 'today' | 'tomorrow' | 'none';
 
 const DUE_OPTIONS = [
   { value: 'today', label: 'Hoje' },
   { value: 'tomorrow', label: 'Amanhã' },
-  { value: 'custom', label: 'Escolher…' },
+  { value: 'none', label: 'Sem prazo' },
 ] as const;
 
 const PRIORITY_OPTIONS = [
@@ -14,18 +20,29 @@ const PRIORITY_OPTIONS = [
   { value: 'high', label: 'Alta' },
 ] as const;
 
+function dueDateFor(option: DueOption): string | null {
+  const now = new Date();
+  if (option === 'today') return toLocalDate(now);
+  return option === 'tomorrow' ? toLocalDate(addDays(now, 1)) : null;
+}
+
 export default function NewTaskScreen() {
   const router = useRouter();
+  const { create, message } = useTasks();
   const [title, setTitle] = useState('');
-  const [due, setDue] = useState<(typeof DUE_OPTIONS)[number]['value']>('today');
-  const [priority, setPriority] = useState<(typeof PRIORITY_OPTIONS)[number]['value']>('medium');
+  const [due, setDue] = useState<DueOption>('today');
+  const [priority, setPriority] = useState<TaskPriority>('medium');
+
+  async function handleSave() {
+    if (await create({ title, dueDate: dueDateFor(due), priority })) router.back();
+  }
 
   return (
     <FormScreen
       title="Nova tarefa"
       saveLabel="Salvar tarefa"
       onClose={() => router.back()}
-      onSave={() => title.trim().length > 0 && router.back()}
+      onSave={handleSave}
     >
       <TextField
         value={title}
@@ -33,6 +50,7 @@ export default function NewTaskScreen() {
         placeholder="O que precisa ser feito?"
         accessibilityLabel="Título da tarefa"
       />
+      <InlineMessage message={message} />
       <SectionLabel>Prazo (opcional)</SectionLabel>
       <ChipRow options={DUE_OPTIONS} selected={due} onSelect={setDue} />
       <SectionLabel>Prioridade</SectionLabel>

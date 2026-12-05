@@ -146,11 +146,11 @@ export function createReminderRepository(
     },
 
     async complete(id) {
-      return save(completeReminder(await getRequired(id), deps.now()));
+      return save(completeReminder(await getRequired(id), deps.now(), deps.timeZone()));
     },
 
     async dismiss(id) {
-      return save(dismissReminder(await getRequired(id), deps.now()));
+      return save(dismissReminder(await getRequired(id), deps.now(), deps.timeZone()));
     },
 
     async delete(id) {

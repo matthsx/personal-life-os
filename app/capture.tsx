@@ -1,26 +1,26 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import {
   Card,
   CloseButton,
+  InlineMessage,
   PillButton,
   Screen,
   SectionLabel,
   TextField,
 } from '../src/ui/components';
-import { sampleInbox } from '../src/ui/sampleData';
-import { colors, spacing, typography } from '../src/ui/theme';
+import { useInbox } from '../src/ui/data/hooks';
+import { colors, minTouchTarget, spacing, typography } from '../src/ui/theme';
 
 export default function CaptureScreen() {
   const router = useRouter();
   const [text, setText] = useState('');
-  const hasText = text.trim().length > 0;
+  const { items, message, save, convertToTask } = useInbox();
 
-  // Saving is wired to the data layer in a later task; an empty item is never accepted (C2).
-  function handleSave() {
-    if (!hasText) return;
-    router.back();
+  async function handleSave() {
+    // Empty text is rejected by the domain (C2), which sets a calm message.
+    if (await save(text)) router.back();
   }
 
   return (
@@ -38,17 +38,30 @@ export default function CaptureScreen() {
         placeholder="Ex.: ligar para a clínica"
         accessibilityLabel="Texto da captura"
       />
+      <InlineMessage message={message} />
       <View style={styles.save}>
         <PillButton size="large" label="Guardar" onPress={handleSave} />
       </View>
-      <SectionLabel>{`Na caixa de entrada · ${sampleInbox.length}`}</SectionLabel>
-      <Card>
-        {sampleInbox.map((item) => (
-          <Text key={item} style={styles.inboxItem}>
-            {item}
-          </Text>
-        ))}
-      </Card>
+      {items && items.length > 0 ? (
+        <>
+          <SectionLabel>{`Na caixa de entrada · ${items.length}`}</SectionLabel>
+          <Card>
+            {items.map((item) => (
+              <View key={item.id} style={styles.inboxRow}>
+                <Text style={styles.inboxItem}>{item.text}</Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Virar tarefa: ${item.text}`}
+                  onPress={() => convertToTask(item.id)}
+                  style={styles.convert}
+                >
+                  <Text style={styles.convertLabel}>Virar tarefa</Text>
+                </Pressable>
+              </View>
+            ))}
+          </Card>
+        </>
+      ) : null}
     </Screen>
   );
 }
@@ -62,5 +75,8 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xl,
   },
   save: { marginTop: spacing.lg },
-  inboxItem: { ...typography.body, color: colors.navy, paddingVertical: spacing.sm },
+  inboxRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  inboxItem: { ...typography.body, flex: 1, color: colors.navy, paddingVertical: spacing.sm },
+  convert: { minHeight: minTouchTarget, justifyContent: 'center' },
+  convertLabel: { ...typography.bodyStrong, fontSize: 14, color: colors.primary },
 });

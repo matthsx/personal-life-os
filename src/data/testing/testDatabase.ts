@@ -25,15 +25,19 @@ export function createTestSqlDatabase(): SqlDatabase {
 
 /** Relógio controlável: cada teste decide o "agora". */
 export function createTestDependencies(initialNow = '2026-12-05T12:00:00.000Z') {
-  const clock = { now: initialNow };
-  const deps: RepositoryDependencies = { generateId: randomUUID, now: () => clock.now };
+  const clock = { now: initialNow, timeZone: 'UTC' };
+  const deps: RepositoryDependencies = {
+    generateId: randomUUID,
+    now: () => clock.now,
+    timeZone: () => clock.timeZone,
+  };
   return { deps, clock };
 }
 
 export async function createTestDataLayer(): Promise<{
   db: SqlDatabase;
   data: DataLayer;
-  clock: { now: string };
+  clock: { now: string; timeZone: string };
 }> {
   const db = createTestSqlDatabase();
   const { deps, clock } = createTestDependencies();

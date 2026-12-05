@@ -1,15 +1,25 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Card, PillButton, Screen, ScreenHeader } from '../../src/ui/components';
-import { sampleHabits } from '../../src/ui/sampleData';
+import {
+  Card,
+  EmptyState,
+  InlineMessage,
+  PillButton,
+  Screen,
+  ScreenHeader,
+} from '../../src/ui/components';
+import { useHabits } from '../../src/ui/data';
+import { currentWeekDates, toLocalDate, WEEKDAY_SHORT_LABELS } from '../../src/ui/data/dates';
 import { colors, radii, spacing, typography } from '../../src/ui/theme';
 
-const WEEKDAYS = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
+const MONDAY_FIRST_LABELS = [1, 2, 3, 4, 5, 6, 0].map((day) => WEEKDAY_SHORT_LABELS[day]);
 
 export default function HabitsScreen() {
   const router = useRouter();
-  const [loggedTodayIds, setLoggedTodayIds] = useState<string[]>([]);
+  const { overview, message, toggleToday } = useHabits();
+  const now = new Date();
+  const today = toLocalDate(now);
+  const week = currentWeekDates(now);
 
   return (
     <Screen hasTabBar>
@@ -24,34 +34,38 @@ export default function HabitsScreen() {
           />
         }
       />
+      <InlineMessage message={message} />
+      {overview?.habits.length === 0 ? (
+        <EmptyState
+          icon="🌱"
+          title="Nenhum hábito ainda"
+          message="Escolha um hábito pequeno para cultivar, no seu ritmo."
+        />
+      ) : null}
       <View style={styles.list}>
-        {sampleHabits.map((habit) => {
-          const isLoggedToday = loggedTodayIds.includes(habit.id);
+        {overview?.habits.map((habit) => {
+          const recorded = new Set(
+            overview.logs.filter((log) => log.habitId === habit.id).map((log) => log.date),
+          );
+          const isLoggedToday = recorded.has(today);
           return (
             <Card key={habit.id} style={styles.card}>
-              <Text style={styles.name}>
-                {habit.icon} {habit.name}
-              </Text>
+              <Text style={styles.name}>{habit.title}</Text>
               <View style={styles.weekRow}>
                 <Text style={styles.weekLabel}>Esta semana:</Text>
-                {habit.weekRecords.map((isRecorded, index) => (
+                {week.map((date, index) => (
                   <View
-                    key={WEEKDAYS[index]}
-                    accessibilityLabel={`${WEEKDAYS[index]}: ${isRecorded ? 'registrado' : 'sem registro'}`}
-                    style={[styles.dot, isRecorded && styles.dotFilled]}
+                    key={date}
+                    accessibilityLabel={`${MONDAY_FIRST_LABELS[index]}: ${recorded.has(date) ? 'registrado' : 'sem registro'}`}
+                    style={[styles.dot, recorded.has(date) && styles.dotFilled]}
                   />
                 ))}
               </View>
               <View style={styles.action}>
                 <PillButton
                   label={isLoggedToday ? 'Registrado hoje' : 'Registrar hoje'}
-                  onPress={() =>
-                    setLoggedTodayIds((current) =>
-                      current.includes(habit.id)
-                        ? current.filter((id) => id !== habit.id)
-                        : [...current, habit.id],
-                    )
-                  }
+                  accessibilityLabel={`${isLoggedToday ? 'Desfazer registro de hoje' : 'Registrar hoje'}: ${habit.title}`}
+                  onPress={() => toggleToday(habit.id, isLoggedToday)}
                 />
               </View>
             </Card>

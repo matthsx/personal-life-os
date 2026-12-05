@@ -13,3 +13,5 @@ export { ChipRow } from './ChipRow';
 export { FormScreen } from './FormScreen';
 export { TaskRow } from './TaskRow';
 export { TimeStepper } from './TimeStepper';
+export { InlineMessage } from './InlineMessage';
+export { WeekdayPicker } from './WeekdayPicker';
