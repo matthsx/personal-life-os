@@ -52,3 +52,5 @@
 - Usuário aprovou critérios v0.1 (execution/ACCEPTANCE_CRITERIA_V0_1.md). Escrita proposta de stack em docs/STACK_PROPOSAL_V0_1.md (aguarda aprovação). Build EAS em espera a pedido do usuário.
 - FigCraft (figcraft-headless): criado rascunho v1 da tela Hoje em `design/hoje-v0.1.figcraft` (390x844; card "próxima coisa", tarefas, hábitos, botão de captura). Incompleto: chips de hábito e navegação inferior sem conteúdo, sem componentes, sem tokens. Skill figcraft lida só parcialmente (cabeçalho).
 - DEC-034 (stack) aprovada. Tela Hoje v2 no FigCraft: gradiente no card, chips de hábito e navegação com rótulos. Ainda sem componentes/tokens.
+- Nova referência visual ref4 (tema escuro verde-lima) registrada em assets/design-references/LEIA-ME.md; direção de tema aguardando o usuário.
+- DEC-035 (tema claro roxo/lavanda). FigCraft: Hoje v3 (navegação com botão central lima) e tela Captura rápida v1 no mesmo arquivo design/hoje-v0.1.figcraft. Sem componentes/tokens/ícones ainda.

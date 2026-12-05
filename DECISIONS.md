@@ -38,4 +38,6 @@
 
 | DEC-034 | Stack da v0.1 conforme docs/STACK_PROPOSAL_V0_1.md (Expo SDK 58, TypeScript, expo-router, expo-sqlite SQLCipher, expo-secure-store, repositories próprios, expo-notifications locais, Jest/ESLint/CI). Sujeita à PoC de build (T-0004, em espera) | Aprovada em 2026-12-05 |
 
+| DEC-035 | Tema visual da v0.1: claro, roxo e lavanda (referências 1-3), com elementos da referência 4 (navegação flutuante com botão central lima, Quick Capture). Tema escuro verde-oliva não adotado agora | Aprovada em 2026-12-05 |
+
 Alterações exigem proposta, justificativa, impacto, alternativas e aprovação explícita do usuário. Manter histórico.
