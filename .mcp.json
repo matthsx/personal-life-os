@@ -7,10 +7,14 @@
     "figcraft-headless": {
       "command": "C:\\Program Files\\ArtCraft\\FigCraft\\figcraft-cli.exe",
       "args": [
-        "mcp", "--headless",
-        "--automation-read-root", "C:\\Users\\Matheus\\Desktop\\PROJETOS\\PERSONAL-LIFE-OS\\assets\\design-references",
-        "--automation-read-root", "C:\\Users\\Matheus\\Desktop\\PROJETOS\\PERSONAL-LIFE-OS\\design",
-        "--automation-write-root", "C:\\Users\\Matheus\\Desktop\\PROJETOS\\PERSONAL-LIFE-OS\\design"
+        "mcp",
+        "--headless",
+        "--automation-read-root",
+        "C:\\Users\\Matheus\\Desktop\\PROJETOS\\PERSONAL-LIFE-OS\\assets\\design-references",
+        "--automation-read-root",
+        "C:\\Users\\Matheus\\Desktop\\PROJETOS\\PERSONAL-LIFE-OS\\design",
+        "--automation-write-root",
+        "C:\\Users\\Matheus\\Desktop\\PROJETOS\\PERSONAL-LIFE-OS\\design"
       ]
     }
   }

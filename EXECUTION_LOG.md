@@ -56,3 +56,11 @@
 - DEC-035 (tema claro roxo/lavanda). FigCraft: Hoje v3 (navegação com botão central lima) e tela Captura rápida v1 no mesmo arquivo design/hoje-v0.1.figcraft. Sem componentes/tokens/ícones ainda.
 - FigCraft: telas Tarefas, Lembretes e Hábitos v1 adicionadas ao design/hoje-v0.1.figcraft (5 telas no total). Pendente: Criar/editar tarefa, criar lembrete, criar hábito, estados vazios, componentes, tokens, ícones.
 - FigCraft: adicionados formulários (Nova tarefa, Novo lembrete, Novo hábito) e estados vazios (Hoje, Tarefas). Total 10 telas em design/hoje-v0.1.figcraft. Sem ícones reais, sem componentes/tokens, estados vazios sem navegação, sem tela de edição.
+
+## 2026-12-05 — Fundação do código (T-0008 aprovada, DEC-034)
+- PoC movido para a raiz (`git mv`), pasta `poc/` removida; app agora é o projeto real: Expo SDK 58.1.1, expo-router, expo-sqlite (SQLCipher), expo-secure-store, expo-notifications, expo-dev-client, date-fns. Bundle ID mudou para `com.personallifeos.app` (nome "Life OS", scheme `lifeos`). `react-dom` e `react-test-renderer` 19.3.0 em devDependencies (exigência de resolução do npm).
+- Qualidade: TypeScript estrito + noUncheckedIndexedAccess, ESLint (expo flat + prettier, no-console e no-explicit-any como erro), Prettier, Jest (jest-expo). Scripts: lint, format, format:check, typecheck, test, check.
+- Estrutura: `app/` (rotas: Hoje, Tarefas, Lembretes, Hábitos, placeholders), `src/{domain,data,platform,ui}`.
+- CI: `.github/workflows/ci.yml` (Node 24, npm ci, npm run check).
+- Resultados reais: `npm run check` → lint OK, prettier OK, tsc OK, jest "No tests found" (nenhum teste ainda); `npx expo-doctor` → 20/20.
+- Não feito: app não foi aberto no iPhone nem no Metro; nenhum build; entitlement push ainda não confirmado no .ipa.

@@ -1,5 +1,5 @@
 # Project State
-- Status: especificação consolidada; implementação não iniciada.
+- Status: fundação do código criada (Expo, lint, testes, CI); nenhuma funcionalidade implementada; design de 10 telas no FigCraft.
 - Fase: preparação e validação de ambiente.
 - Plataforma: iPhone prioritário; aparelho de teste iPhone 12 com iOS 27.
 - Escopo atual: v0.1 (captura, Hoje, tarefas, lembretes, hábitos).

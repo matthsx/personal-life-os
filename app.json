@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Life OS PoC",
-    "slug": "life-os-poc",
+    "name": "Life OS",
+    "slug": "life-os",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.personallifeos.poc"
+      "bundleIdentifier": "com.personallifeos.app"
     },
     "android": {
       "adaptiveIcon": {
@@ -32,7 +32,9 @@
       "expo-secure-store",
       "expo-notifications",
       "expo-dev-client",
-      "./plugins/with-no-push.js"
-    ]
+      "./plugins/with-no-push.js",
+      "expo-router"
+    ],
+    "scheme": "lifeos"
   }
 }
