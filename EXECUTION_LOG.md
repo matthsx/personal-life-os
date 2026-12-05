@@ -45,3 +45,5 @@
 - Decisões do usuário (chat): repo GitHub público `personal-life-os`; tentar rota A (EAS) primeiro; instalar gh (feito via winget: 2.106.1).
 - Criado `poc/build-pipeline/` (Expo SDK 58.1.1, RN 0.88.1, expo-dev-client, expo-sqlite com SQLCipher, expo-notifications, expo-secure-store). `npx expo-doctor` → 20/20 checks passed (Node v26.13.1). `eas.json` com perfil `dev-unsigned` (developmentClient, withoutCredentials). Build NÃO executado. Remoção do entitlement aps-environment ainda NÃO feita/testada.
 - .gitignore: imagens de design-references fora do Git (repo público).
+- Repo público criado: https://github.com/matthsx/personal-life-os (commit inicial; identidade git local = usuário GitHub + e-mail noreply). Logins gh e EAS confirmados (`gh auth status`, `eas whoami`).
+- Plugin `poc/build-pipeline/plugins/with-no-push.js` remove `aps-environment`. Verificação local impossível no Windows (prebuild iOS pulado); confirmar inspecionando o .ipa do primeiro build. Build ainda NÃO executado.
