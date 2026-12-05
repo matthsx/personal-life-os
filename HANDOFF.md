@@ -1,27 +1,21 @@
 # Handoff
 
-## Estado
-Documentação revisada e viabilidade analisada em 2026-12-05. DEC-031/032/033 registradas (Apple ID grátis, só development build, sem backup na v0.1). Inventário parcial no EXECUTION_LOG. Produto não implementado.
+## Estado (2026-12-05)
+Fundação, dados (D-1), interface com dados de exemplo (I-1) e agendador de notificações (D-2) prontos em código, com `npm run check` verde (lint, prettier, tsc, 92 testes Jest). Em andamento: I-2 (interface ligada ao banco, agente Prisma). Nada testado no iPhone. Nenhum build válido executado.
+
+## Time (Maestri)
+Maestro (este agente) orquestra. Recrutas: Alicerce (role "Dados v0.1": src/domain, src/data, src/platform) e Prisma (role "Interface v0.1": app/, src/ui). Tarefas em `execution/tasks/`. Território exclusivo por agente; dependência nova só com o Maestro.
 
 ## Maior risco
-Com Apple ID grátis o EAS não assina build para aparelho. A T-0004 precisa achar uma rota de `.ipa` sem assinatura (build customizado do EAS ou runner macOS na nuvem). Se nenhuma funcionar, reabrir DEC-031 com o usuário.
+Rota A do T-0004 (EAS `withoutCredentials` gerando .ipa sem assinatura para o Sideloadly) não validada. Build de teste foi cancelado a pedido do usuário: só buildar com app utilizável. Se a rota A falhar, rota B (GitHub Actions macOS, repo público já existe: github.com/matthsx/personal-life-os).
 
-## FigCraft
-Modo bridge: rodar `tools/start-figcraft.ps1` (abre o app com `--control 7979` e pastas restritas) e usar o servidor MCP `figcraft-app` do `.mcp.json`. Sem janela: `figcraft-headless`. Testado em 2026-12-05 pelo Claude Code Desktop; ainda não testado de dentro do Maestri.
+## Pendências técnicas
+- Confirmar no aparelho: SQLCipher + Keychain, `crypto.randomUUID`/`getRandomValues` no Hermes, `Intl.DateTimeFormat` com timeZone, entitlement `aps-environment` removido do .ipa, permissão de notificação (falta pedir na UI).
+- Usuário precisa instalar Sideloadly, iTunes e iCloud (INSTALLATION_WINDOWS.md) e ativar Modo de Desenvolvedor no iPhone.
+- Preview web da UI: `npx expo start --web` (portal "Interface ao vivo").
 
-## Início
-Use `START_MAESTRI.md` (prompt pronto para colar no Maestri). `CLAUDE.md` traz as regras lidas automaticamente pelo Claude Code.
-
-## Próximas ações obrigatórias
-1. Inventariar Windows, Git, Node, package manager, VS Code, Maestri, Claude Code.
-2. Localizar instalação do FigCraft e skills ArtCraft disponíveis no Claude Code Desktop.
-3. Ler as skills relevantes e registrar caminhos reais, versões e comandos.
-4. Verificar se Maestri abre a pasta no VS Code e como executa terminais/agentes.
-5. Validar o ciclo EAS Build → .ipa → Sideloadly → iPhone 12 (iOS 27), sem rodar build sem aprovação.
-6. Fazer PoCs de build iOS sem assinatura + Sideloadly (DEC-031), SQLite criptografado/Keychain, notificações e FigCraft. Widgets e App Intents/Siri ficam para depois da v0.1.
-7. Apresentar stack, riscos, custos e recomendação ao usuário; aguardar aprovação.
+## Próximo
+Concluir I-2, revisar, montar um único build com tudo, pedir instalação do Sideloadly, testar no iPhone com os critérios de execution/ACCEPTANCE_CRITERIA_V0_1.md.
 
 ## Não fazer
-Não iniciar nada fora da v0.1; não implementar Google; não criar servidor obrigatório; não inventar caminhos ou skills; não afirmar integração FigCraft/Maestri/VS Code sem teste; não substituir imagens originais.
-
-Ao pausar: atualizar PROJECT_STATE, EXECUTION_LOG e HANDOFF com arquivos, comandos, resultados, bugs, bloqueios e próximo passo.
+Fora da v0.1; Google; servidor; inventar resultados; gastar build sem app utilizável.
