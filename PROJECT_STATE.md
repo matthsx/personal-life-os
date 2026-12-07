@@ -1,6 +1,6 @@
 # Project State
 - Status: v0.1 completa em protótipo React Native (102 testes, tag rn-prototype-v0.1); direção reformulada para Swift/SwiftUI + xtool (DEC-036/037), condicionada às PoCs T-0010..T-0012; nada testado no iPhone.
-- Fase: preparação e validação de ambiente.
+- Fase: PoCs Swift/xtool (T-0010 concluída; T-0011/0012 instaladas, aguardando teste no iPhone). Resumo completo: CONTEXTO_CONSOLIDADO.md.
 - Plataforma: iPhone prioritário; aparelho de teste iPhone 12 com iOS 27.
 - Escopo atual: v0.1 (captura, Hoje, tarefas, lembretes, hábitos).
 - Ciclo de teste: build sem assinatura na nuvem → Sideloadly com Apple ID grátis → iPhone (DEC-025, DEC-031); só development build via Metro (DEC-032); sem backup na v0.1 (DEC-033).
